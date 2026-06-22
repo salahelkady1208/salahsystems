@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤقت امتحانات الثانوية العامة 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root[data-theme="dark"] {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.4);
+            --live-color: #ef4444;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+            --footer-bg: rgba(15, 23, 42, 0.8);
+        }
+        
+        :root[data-theme="light"] {
+            --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #4f46e5;
+            --accent-glow: rgba(79, 70, 229, 0.2);
+            --live-color: #dc2626;
+            --border-color: rgba(0, 0, 0, 0.05);
+            --success-color: #16a34a;
+            --warning-color: #d97706;
+            --footer-bg: rgba(241, 245, 249, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+            width: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #38bdf8, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-icon {
+            background: var(--border-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-icon:hover {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 0 15px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .main-display {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .status-badge.next { 
+            background: rgba(99, 102, 241, 0.2); 
+            color: #818cf8; 
+        }
+        .status-badge.live { 
+            background: rgba(239, 68, 68, 0.2); 
+            color: #f87171; 
+            animation: pulse 1.5s infinite;
+        }
+        .status-badge.passed {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+        }
+        .status-badge.multiple {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; transform: scale(0.98); }
+            50% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0.6; transform: scale(0.98); }
+        }
+
+        .exam-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .exam-meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .exam-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .multiple-exams-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .mini-exam-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px 20px;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .mini-exam-card.live {
+            border-color: var(--live-color);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .mini-exam-card .subject {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .mini-exam-card .branch {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .mini-exam-card .time-left {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: var(--warning-color);
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .time-num {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.2;
+        }
+
+        .time-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto 0 auto;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ef4444, #f87171);
+            transition: width 1s linear;
+        }
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exams-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .exam-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .exam-card.active {
+            border-color: var(--accent);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .exam-card.passed {
+            opacity: 0.7;
+        }
+
+        .exam-card.live {
+            border-color: var(--live-color);
+            background: rgba(239, 68, 68, 0.05);
+            animation: livePulse 2s infinite;
+        }
+
+        @keyframes livePulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.2); }
+            50% { box-shadow: 0 0 20px 5px rgba(239, 68, 68, 0.1); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.2); }
+        }
+
+        .card-branch {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-muted);
+        }
+        html[dir="ltr"] .card-branch { left: auto; right: 15px; }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        .card-detail {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-remaining {
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .card-remaining.upcoming {
+            color: #818cf8;
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .card-remaining.live {
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.1);
+            animation: pulse 1.5s infinite;
+        }
+
+        .card-remaining.passed {
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+        .modal.active { 
+            opacity: 1; 
+            pointer-events: auto; 
+        }
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px 25px;
+            border-radius: 24px;
+            max-width: 95%;
+            max-height: 90%;
+            width: 1100px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .modal-content table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .modal-content th {
+            background: var(--accent);
+            color: white;
+            padding: 14px 15px;
+            text-align: center;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .modal-content td {
+            padding: 12px 12px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .modal-content tr:hover td {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .close-modal {
+            position: sticky;
+            top: 0;
+            right: 0;
+            float: right;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            color: var(--text-main);
+        }
+
+        html[dir="ltr"] {
+            font-family: 'Poppins', 'Cairo', sans-serif;
+        }
+
+        html[dir="ltr"] .close-modal {
+            float: left;
+        }
+
+        /* ============================================================ */
+        /* FOOTER */
+        /* ============================================================ */
+        .footer {
+            margin-top: 50px;
+            padding: 30px 20px;
+            background: var(--footer-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .footer .developer {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .footer .developer span {
+            background: linear-gradient(90deg, #38bdf8, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer .contact {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 8px 0;
+        }
+
+        .footer .contact a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer .contact a:hover {
+            color: var(--accent);
+        }
+
+        .footer .copyright {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        /* ============================================================ */
+        /* RESPONSIVE */
+        /* ============================================================ */
+        @media (max-width: 992px) {
+            .modal-content {
+                width: 95%;
+                padding: 20px 15px;
+            }
+            .modal-content table {
+                min-width: 500px;
+                font-size: 0.85rem;
+            }
+            .modal-content th,
+            .modal-content td {
+                padding: 10px 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .countdown-grid { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 10px;
+            }
+            .exam-title { 
+                font-size: 1.5rem; 
+            }
+            header { 
+                flex-direction: column; 
+                text-align: center;
+            }
+            .controls {
+                justify-content: center;
+            }
+            .main-display {
+                padding: 20px;
+            }
+            .exam-meta {
+                font-size: 0.85rem;
+                gap: 8px;
+            }
+            .time-num {
+                font-size: 1.8rem;
+            }
+            .time-box {
+                padding: 10px;
+            }
+            .multiple-exams-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .mini-exam-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            .footer .contact {
+                flex-direction: column;
+                gap: 5px;
+            }
+            .modal-content table {
+                min-width: 400px;
+                font-size: 0.75rem;
+            }
+            .modal-content th,
+            .modal-content td {
+                padding: 6px 5px;
+                white-space: normal;
+            }
+            .modal-content {
+                padding: 15px 10px;
+            }
+            .close-modal {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .exams-list {
+                grid-template-columns: 1fr;
+            }
+            .exam-title {
+                font-size: 1.2rem;
+            }
+            .btn-icon {
+                padding: 6px 10px;
+                font-size: 0.8rem;
+            }
+            .time-num {
+                font-size: 1.5rem;
+            }
+            .modal-content table {
+                min-width: 300px;
+                font-size: 0.7rem;
+            }
+            .modal-content th,
+            .modal-content td {
+                padding: 4px 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1 id="nav-title">⏱️ جدول امتحانات الثانوية العامة 2026</h1>
+            </div>
+            <div class="controls">
+                <button class="btn-icon" onclick="toggleTheme()" id="theme-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="btn-icon" onclick="toggleLanguage()" id="lang-btn">English</button>
+                <button class="btn-icon" onclick="openModal()">
+                    <i class="fa-solid fa-calendar-days"></i> <span id="schedule-btn-text">📋 الجدول كاملاً</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-display" id="hero-display">
+            <div id="status-container"></div>
+            <h2 class="exam-title" id="hero-title">⏳ جاري التحميل...</h2>
+            
+            <div id="multiple-exams-container" class="multiple-exams-container"></div>
+            
+            <div class="exam-meta" id="hero-meta"></div>
+            
+            <div class="countdown-grid" id="countdown-wrapper">
+                <div class="time-box"><div class="time-num" id="days">00</div><div class="time-label" id="lbl-days">أيام</div></div>
+                <div class="time-box"><div class="time-num" id="hours">00</div><div class="time-label" id="lbl-hours">ساعات</div></div>
+                <div class="time-box"><div class="time-num" id="minutes">00</div><div class="time-label" id="lbl-minutes">دقائق</div></div>
+                <div class="time-box"><div class="time-num" id="seconds">00</div><div class="time-label" id="lbl-seconds">ثواني</div></div>
+            </div>
+
+            <div class="progress-container" id="live-progress-wrapper" style="display: none;">
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill-bar"></div></div>
+                <div class="progress-text">
+                    <span id="live-elapsed">⏳ مرّ: --</span>
+                    <span id="live-remaining">⏳ متبقي: --</span>
+                </div>
+            </div>
+
+            <div id="focus-badge" style="margin-top: 15px; display: none;">
+                <button class="btn-icon" onclick="clearFocus()" style="display: inline-flex; margin: 0 auto;">
+                    <i class="fa-solid fa-times"></i> <span id="clear-focus-text">إلغاء التركيز</span>
+                </button>
+            </div>
+        </main>
+
+        <section>
+            <h3 class="section-title">
+                <i class="fa-solid fa-list-check" style="color: var(--accent);"></i>
+                <span id="section-heading">📚 جميع المواد (اضغط للمعاينة)</span>
+            </h3>
+            <div class="exams-list" id="exams-grid"></div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- FOOTER -->
+        <!-- ============================================================ -->
+        <footer class="footer">
+            <div class="developer">
+                This site developed by <span>Eng. Salah El-Din Abd Allah Elkady</span>
+            </div>
+            <div class="contact">
+                <a href="tel:+201029852885"><i class="fa-solid fa-phone"></i> 01029852885</a>
+                <a href="tel:+201029852885"><i class="fa-brands fa-whatsapp"></i> 01029852885</a>
+                <a href="mailto:elkady23586@gmail.com"><i class="fa-solid fa-envelope"></i> elkady23586@gmail.com</a>
+            </div>
+            <div class="copyright">
+                © 2026 <strong>Elkady Systems</strong> - All Rights Reserved
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="schedule-modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()" id="modal-content-inner"></div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. جدول امتحانات الثانوية العامة 2026 (الجدول الرسمي النهائي)
+        // ============================================================
+        const examsData = [
+            // ============================================================
+            // الأحد 21 يونيو 2026
+            // ============================================================
+            {
+                id: 1,
+                titleAr: "🕌 التربية الدينية",
+                titleEn: "Religious Education",
+                branchAr: "جميع الشعب",
+                branchEn: "All Branches",
+                date: "2026-06-21",
+                startTime: "09:00",
+                durationHours: 1.5
+            },
+            {
+                id: 2,
+                titleAr: "🇪🇬 التربية الوطنية",
+                titleEn: "National Education",
+                branchAr: "جميع الشعب",
+                branchEn: "All Branches",
+                date: "2026-06-21",
+                startTime: "11:00",
+                durationHours: 1.5
+            },
+
+            // ============================================================
+            // الثلاثاء 23 يونيو 2026
+            // ============================================================
+            {
+                id: 3,
+                titleAr: "🇬🇧 اللغة الأجنبية الثانية",
+                titleEn: "Second Foreign Language",
+                branchAr: "جميع الشعب",
+                branchEn: "All Branches",
+                date: "2026-06-23",
+                startTime: "09:00",
+                durationHours: 2
+            },
+
+            // ============================================================
+            // الأحد 28 يونيو 2026
+            // ============================================================
+            {
+                id: 4,
+                titleAr: "🇦🇷 اللغة العربية",
+                titleEn: "Arabic Language",
+                branchAr: "جميع الشعب",
+                branchEn: "All Branches",
+                date: "2026-06-28",
+                startTime: "09:00",
+                durationHours: 3
+            },
+
+            // ============================================================
+            // الخميس 2 يوليو 2026
+            // ============================================================
+            {
+                id: 5,
+                titleAr: "🧪 الكيمياء",
+                titleEn: "Chemistry",
+                branchAr: "علمي علوم - علمي رياضة",
+                branchEn: "Science - Math",
+                date: "2026-07-02",
+                startTime: "09:00",
+                durationHours: 3
+            },
+            {
+                id: 6,
+                titleAr: "🗺️ الجغرافيا",
+                titleEn: "Geography",
+                branchAr: "أدبي",
+                branchEn: "Literary",
+                date: "2026-07-02",
+                startTime: "09:00",
+                durationHours: 3
+            },
+
+            // ============================================================
+            // الأحد 5 يوليو 2026
+            // ============================================================
+            {
+                id: 7,
+                titleAr: "🇬🇧 اللغة الأجنبية الأولى",
+                titleEn: "First Foreign Language",
+                branchAr: "جميع الشعب",
+                branchEn: "All Branches",
+                date: "2026-07-05",
+                startTime: "09:00",
+                durationHours: 3
+            },
+
+            // ============================================================
+            // الخميس 9 يوليو 2026
+            // ============================================================
+            {
+                id: 8,
+                titleAr: "🧪 الفيزياء",
+                titleEn: "Physics",
+                branchAr: "علمي علوم - علمي رياضة",
+                branchEn: "Science - Math",
+                date: "2026-07-09",
+                startTime: "09:00",
+                durationHours: 3
+            },
+            {
+                id: 9,
+                titleAr: "📜 التاريخ",
+                titleEn: "History",
+                branchAr: "أدبي",
+                branchEn: "Literary",
+                date: "2026-07-09",
+                startTime: "09:00",
+                durationHours: 3
+            },
+
+            // ============================================================
+            // الأحد 12 يوليو 2026
+            // ============================================================
+            {
+                id: 10,
+                titleAr: "📐 الرياضيات البحتة",
+                titleEn: "Pure Mathematics",
+                branchAr: "علمي رياضة",
+                branchEn: "Math",
+                date: "2026-07-12",
+                startTime: "09:00",
+                durationHours: 2
+            },
+
+            // ============================================================
+            // الخميس 16 يوليو 2026
+            // ============================================================
+            {
+                id: 11,
+                titleAr: "🧬 الأحياء",
+                titleEn: "Biology",
+                branchAr: "علمي علوم",
+                branchEn: "Science",
+                date: "2026-07-16",
+                startTime: "09:00",
+                durationHours: 3
+            },
+            {
+                id: 12,
+                titleAr: "⚡ الرياضيات التطبيقية",
+                titleEn: "Applied Mathematics",
+                branchAr: "علمي رياضة",
+                branchEn: "Math",
+                date: "2026-07-16",
+                startTime: "09:00",
+                durationHours: 2
+            },
+            {
+                id: 13,
+                titleAr: "📊 الإحصاء",
+                titleEn: "Statistics",
+                branchAr: "أدبي",
+                branchEn: "Literary",
+                date: "2026-07-16",
+                startTime: "09:00",
+                durationHours: 3
+            }
+        ];
+
+        // ============================================================
+        // 2. القاموس اللغوي (i18n)
+        // ============================================================
+        const i18n = {
+            ar: {
+                navTitle: "⏱️ جدول امتحانات الثانوية العامة 2026",
+                scheduleBtn: "📋 الجدول كاملاً",
+                secHeading: "📚 جميع المواد (اضغط للمعاينة)",
+                statusNext: "📌 الامتحان القادم",
+                statusLive: "🔥 الامتحان قيد التنفيذ الآن",
+                statusPassed: "✅ انتهى الامتحان",
+                statusMultiple: "📋 عدة امتحانات في نفس اليوم",
+                days: "أيام",
+                hours: "ساعات",
+                minutes: "دقائق",
+                seconds: "ثواني",
+                duration: "المدة",
+                branch: "الشعبة",
+                date: "التاريخ",
+                exitTime: "⏰ وقت الانتهاء",
+                elapsed: "⏳ مرّ",
+                remaining: "⏳ متبقي",
+                clearFocus: "إلغاء التركيز",
+                allFinished: "🎉 انتهت جميع الامتحانات! بالتوفيق للجميع",
+                sameDayAlert: "📌 يوجد امتحانات أخرى في نفس اليوم",
+                noExams: "📋 لا توجد مواد مضافة",
+                hoursShort: "س",
+                minutesShort: "د",
+                daysShort: "ي",
+                examTable: "📅 جدول امتحانات الثانوية العامة 2026",
+                subject: "المادة",
+                time: "الوقت",
+                passed: "✅ انتهت",
+                inProgress: "🔥 جاري الآن",
+                daysRemaining: "يوم متبقي",
+                endsAt: "⏰ ينتهي في",
+                liveNow: "🔥 يُعقد الآن",
+                startsIn: "⏳ يبدأ بعد",
+                allBranches: "جميع الشعب",
+                subjectCount: "مادة",
+                branchLabel: "الشعبة"
+            },
+            en: {
+                navTitle: "⏱️ Thanaweya Amma 2026 Schedule",
+                scheduleBtn: "📋 Full Schedule",
+                secHeading: "📚 All Subjects (Click to preview)",
+                statusNext: "📌 Next Exam",
+                statusLive: "🔥 Exam in Progress",
+                statusPassed: "✅ Exam Finished",
+                statusMultiple: "📋 Multiple Exams Same Day",
+                days: "Days",
+                hours: "Hours",
+                minutes: "Minutes",
+                seconds: "Seconds",
+                duration: "Duration",
+                branch: "Branch",
+                date: "Date",
+                exitTime: "⏰ Ends at",
+                elapsed: "⏳ Elapsed",
+                remaining: "⏳ Remaining",
+                clearFocus: "Clear Focus",
+                allFinished: "🎉 All Exams Finished! Good Luck Everyone",
+                sameDayAlert: "📌 There are other exams on the same day",
+                noExams: "📋 No exams added",
+                hoursShort: "h",
+                minutesShort: "m",
+                daysShort: "d",
+                examTable: "📅 Thanaweya Amma 2026 Schedule",
+                subject: "Subject",
+                time: "Time",
+                passed: "✅ Finished",
+                inProgress: "🔥 In Progress",
+                daysRemaining: "days remaining",
+                endsAt: "⏰ Ends at",
+                liveNow: "🔥 Happening Now",
+                startsIn: "⏳ Starts in",
+                allBranches: "All Branches",
+                subjectCount: "Subject",
+                branchLabel: "Branch"
+            }
+        };
+
+        // ============================================================
+        // 3. الحالة العامة
+        // ============================================================
+        let currentLang = 'ar';
+        let focusedExamId = null;
+
+        // ============================================================
+        // 4. دوال مساعدة للوقت (بتوقيت مصر)
+        // ============================================================
+        function getEgyptTime() {
+            const now = new Date();
+            // مصر: UTC+2 شتاء، UTC+3 صيف (آخر جمعة أبريل -> آخر جمعة أكتوبر)
+            const year = now.getFullYear();
+            const aprilLastFriday = new Date(year, 3, 30 - (new Date(year, 3, 30).getDay() + 1) % 7);
+            const octoberLastFriday = new Date(year, 9, 30 - (new Date(year, 9, 30).getDay() + 1) % 7);
+            const isDST = now >= aprilLastFriday && now < octoberLastFriday;
+            const egyptOffset = isDST ? 3 : 2;
+            
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            return new Date(utc + (3600000 * egyptOffset));
+        }
+
+        function getExamDateTime(exam) {
+            return new Date(`${exam.date}T${exam.startTime}:00`);
+        }
+
+        function getExamEndTime(exam) {
+            const start = getExamDateTime(exam);
+            return new Date(start.getTime() + exam.durationHours * 60 * 60 * 1000);
+        }
+
+        function isExamLive(exam) {
+            const now = getEgyptTime();
+            const start = getExamDateTime(exam);
+            const end = getExamEndTime(exam);
+            return now >= start && now <= end;
+        }
+
+        function isExamPassed(exam) {
+            const now = getEgyptTime();
+            return now > getExamEndTime(exam);
+        }
+
+        function getTimeRemaining(exam) {
+            const now = getEgyptTime();
+            const start = getExamDateTime(exam);
+            const diff = start - now;
+            if (diff <= 0) {
+                return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            return { days, hours, minutes, seconds };
+        }
+
+        function formatTimeText(ms) {
+            const totalSecs = Math.floor(ms / 1000);
+            const h = Math.floor(totalSecs / 3600);
+            const m = Math.floor((totalSecs % 3600) / 60);
+            const lang = currentLang;
+            if (h > 0 && m > 0) {
+                return `${h}${i18n[lang].hoursShort} ${m}${i18n[lang].minutesShort}`;
+            } else if (h > 0) {
+                return `${h}${i18n[lang].hoursShort}`;
+            } else if (m > 0) {
+                return `${m}${i18n[lang].minutesShort}`;
+            } else {
+                return `< 1${i18n[lang].minutesShort}`;
+            }
+        }
+
+        function formatDate(dateStr, lang) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US', {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        function getExamsByDate(dateStr) {
+            return examsData.filter(e => e.date === dateStr);
+        }
+
+        // ============================================================
+        // 5. دوال التحكم في الواجهة
+        // ============================================================
+        function toggleTheme() {
+            const root = document.documentElement;
+            const current = root.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            document.getElementById('theme-btn').innerHTML = next === 'dark' ? 
+                '<i class="fa-solid fa-moon"></i>' : 
+                '<i class="fa-solid fa-sun"></i>';
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            document.getElementById('lang-btn').innerText = currentLang === 'ar' ? 'English' : 'العربية';
+            
+            document.getElementById('nav-title').innerText = i18n[currentLang].navTitle;
+            document.getElementById('schedule-btn-text').innerText = i18n[currentLang].scheduleBtn;
+            document.getElementById('section-heading').innerText = i18n[currentLang].secHeading;
+            document.getElementById('clear-focus-text').innerText = i18n[currentLang].clearFocus;
+            
+            updateDashboard();
+            renderExamsList();
+            if (document.getElementById('schedule-modal').classList.contains('active')) {
+                openModal();
+            }
+        }
+
+        function openModal() {
+            const modal = document.getElementById('schedule-modal');
+            const content = document.getElementById('modal-content-inner');
+            
+            let tableHTML = `
+                <button class="close-modal" onclick="closeModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h3 style="margin: 0 0 20px 0; color: var(--text-main); text-align: center;">
+                    <i class="fa-solid fa-calendar-check" style="color: var(--accent);"></i>
+                    ${i18n[currentLang].examTable}
+                </h3>
+                <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem; text-align: center;">
+                    📌 ${currentLang === 'ar' ? 'إجمالي المواد:' : 'Total Subjects:'} <strong>${examsData.length}</strong>
+                </p>
+            `;
+
+            if (examsData.length === 0) {
+                tableHTML += `<p style="text-align: center; padding: 40px; color: var(--text-muted);">
+                    ${i18n[currentLang].noExams}
+                </p>`;
+            } else {
+                tableHTML += `
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>${i18n[currentLang].subject}</th>
+                                    <th>${i18n[currentLang].branch}</th>
+                                    <th>${i18n[currentLang].date}</th>
+                                    <th>${i18n[currentLang].time}</th>
+                                    <th>${i18n[currentLang].duration}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${examsData.map((exam, index) => `
+                                    <tr>
+                                        <td>${index + 1}</td>
+                                        <td>${currentLang === 'ar' ? exam.titleAr : exam.titleEn}</td>
+                                        <td>${currentLang === 'ar' ? exam.branchAr : exam.branchEn}</td>
+                                        <td>${formatDate(exam.date, currentLang)}</td>
+                                        <td>${exam.startTime}</td>
+                                        <td>${exam.durationHours} ${currentLang === 'ar' ? 'ساعة' : 'hrs'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            content.innerHTML = tableHTML;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('schedule-modal').classList.remove('active');
+        }
+
+        function clearFocus() {
+            focusedExamId = null;
+            updateDashboard();
+            renderExamsList();
+        }
+
+        // ============================================================
+        // 6. عرض الـ Dashboard الرئيسي
+        // ============================================================
+        function updateDashboard() {
+            const now = getEgyptTime();
+            
+            // 1. تصنيف الامتحانات
+            const liveExams = examsData.filter(exam => isExamLive(exam));
+            const upcomingExams = examsData
+                .filter(exam => !isExamPassed(exam) && !isExamLive(exam))
+                .sort((a, b) => getExamDateTime(a) - getExamDateTime(b));
+            
+            // 2. تحديد الامتحانات النشطة
+            let activeExams = [];
+            let isFocused = false;
+            
+            if (focusedExamId) {
+                const selected = examsData.find(e => e.id === focusedExamId);
+                if (selected) {
+                    const sameDayBranch = examsData.filter(e => 
+                        e.date === selected.date && 
+                        e.branchAr === selected.branchAr
+                    );
+                    activeExams = sameDayBranch.length > 0 ? sameDayBranch : [selected];
+                    isFocused = true;
+                }
+            }
+            
+            if (activeExams.length === 0) {
+                if (liveExams.length > 0) {
+                    const liveDates = [...new Set(liveExams.map(e => e.date))];
+                    activeExams = liveExams.filter(e => e.date === liveDates[0]);
+                } else if (upcomingExams.length > 0) {
+                    const nextDate = upcomingExams[0].date;
+                    activeExams = upcomingExams.filter(e => e.date === nextDate);
+                }
+            }
+            
+            // 3. عرض حالة "لا توجد مواد"
+            if (examsData.length === 0) {
+                document.getElementById('hero-title').innerText = i18n[currentLang].noExams;
+                document.getElementById('status-container').innerHTML = '';
+                document.getElementById('countdown-wrapper').style.display = 'none';
+                document.getElementById('live-progress-wrapper').style.display = 'none';
+                document.getElementById('focus-badge').style.display = 'none';
+                document.getElementById('hero-meta').innerHTML = '';
+                document.getElementById('multiple-exams-container').innerHTML = '';
+                return;
+            }
+
+            // 4. عرض حالة "انتهت جميع الامتحانات"
+            if (activeExams.length === 0) {
+                document.getElementById('hero-title').innerText = i18n[currentLang].allFinished;
+                document.getElementById('status-container').innerHTML = '';
+                document.getElementById('countdown-wrapper').style.display = 'none';
+                document.getElementById('live-progress-wrapper').style.display = 'none';
+                document.getElementById('focus-badge').style.display = 'none';
+                document.getElementById('hero-meta').innerHTML = '';
+                document.getElementById('multiple-exams-container').innerHTML = '';
+                return;
+            }
+
+            // 5. عرض الامتحانات النشطة
+            const firstExam = activeExams[0];
+            const isLive = activeExams.some(e => isExamLive(e));
+            const isPassed = activeExams.every(e => isExamPassed(e));
+            
+            // 5.1 حالة البادج
+            let statusHTML = '';
+            let statusClass = '';
+            if (isFocused) {
+                statusClass = 'next';
+                statusHTML = `<span class="status-badge ${statusClass}">${i18n[currentLang].statusNext}</span>`;
+            } else if (isLive) {
+                statusClass = 'live';
+                statusHTML = `<span class="status-badge ${statusClass}">${i18n[currentLang].statusLive}</span>`;
+            } else if (isPassed) {
+                statusClass = 'passed';
+                statusHTML = `<span class="status-badge ${statusClass}">${i18n[currentLang].statusPassed}</span>`;
+            } else {
+                statusClass = 'next';
+                statusHTML = `<span class="status-badge ${statusClass}">${i18n[currentLang].statusNext}</span>`;
+            }
+            
+            if (activeExams.length > 1 && !isFocused) {
+                statusHTML += ` <span class="status-badge multiple">${i18n[currentLang].statusMultiple}</span>`;
+            }
+            document.getElementById('status-container').innerHTML = statusHTML;
+
+            // 5.2 عرض العناوين
+            let titleText = '';
+            if (activeExams.length === 1) {
+                titleText = currentLang === 'ar' ? activeExams[0].titleAr : activeExams[0].titleEn;
+            } else {
+                const titles = activeExams.map(e => currentLang === 'ar' ? e.titleAr : e.titleEn);
+                titleText = titles.join(' | ');
+            }
+            document.getElementById('hero-title').innerText = titleText;
+
+            // 5.3 عرض البطاقات المصغرة
+            const container = document.getElementById('multiple-exams-container');
+            if (activeExams.length > 1 || isFocused) {
+                container.style.display = 'flex';
+                container.innerHTML = activeExams.map(exam => {
+                    const isLiveExam = isExamLive(exam);
+                    const isPassedExam = isExamPassed(exam);
+                    const remaining = getTimeRemaining(exam);
+                    const branch = currentLang === 'ar' ? exam.branchAr : exam.branchEn;
+                    const title = currentLang === 'ar' ? exam.titleAr : exam.titleEn;
+                    
+                    let timeText = '';
+                    if (isLiveExam) {
+                        const end = getExamEndTime(exam);
+                        const diff = end - getEgyptTime();
+                        timeText = `${i18n[currentLang].endsAt} ${formatTimeText(diff)}`;
+                    } else if (isPassedExam) {
+                        timeText = i18n[currentLang].passed;
+                    } else {
+                        timeText = `${i18n[currentLang].startsIn} ${remaining.days}${i18n[currentLang].daysShort} ${remaining.hours}${i18n[currentLang].hoursShort}`;
+                    }
+                    
+                    return `
+                        <div class="mini-exam-card ${isLiveExam ? 'live' : ''}">
+                            <div class="subject">${title}</div>
+                            <div class="branch">${branch}</div>
+                            <div class="time-left">${timeText}</div>
+                            ${isLiveExam ? `<div style="color: var(--live-color); font-weight: bold; margin-top: 5px;">${i18n[currentLang].liveNow}</div>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                container.style.display = 'none';
+            }
+
+            // 5.4 عرض الميتا داتا
+            const exam = firstExam;
+            const formattedDate = formatDate(exam.date, currentLang);
+            const endTime = getExamEndTime(exam);
+            const exitTimeStr = endTime.toLocaleTimeString(
+                currentLang === 'ar' ? 'ar-EG' : 'en-US', 
+                { hour: '2-digit', minute: '2-digit' }
+            );
+            
+            let branchDisplay = '';
+            if (activeExams.length > 1) {
+                const branches = [...new Set(activeExams.map(e => currentLang === 'ar' ? e.branchAr : e.branchEn))];
+                branchDisplay = branches.join(' | ');
+            } else {
+                branchDisplay = currentLang === 'ar' ? exam.branchAr : exam.branchEn;
+            }
+            
+            let metaHTML = `
+                <span><i class="fa-solid fa-calendar"></i> ${formattedDate}</span>
+                <span><i class="fa-solid fa-clock"></i> ${i18n[currentLang].duration}: ${exam.durationHours} ${currentLang === 'ar' ? 'ساعات' : 'Hours'}</span>
+                <span><i class="fa-solid fa-door-open"></i> ${i18n[currentLang].exitTime}: ${exitTimeStr}</span>
+                <span><i class="fa-solid fa-users"></i> ${i18n[currentLang].branch}: ${branchDisplay}</span>
+            `;
+            
+            const allSameDay = getExamsByDate(exam.date);
+            const otherSameDay = allSameDay.filter(e => !activeExams.some(ae => ae.id === e.id));
+            if (otherSameDay.length > 0 && !isFocused) {
+                const alertMsg = currentLang === 'ar' 
+                    ? `${i18n[currentLang].sameDayAlert} (${otherSameDay.length} ${currentLang === 'ar' ? 'مواد أخرى' : 'other subjects'})` 
+                    : `${i18n[currentLang].sameDayAlert} (${otherSameDay.length} other subjects)`;
+                metaHTML += `
+                    <span style="color: var(--warning-color); font-weight: bold;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> ${alertMsg}
+                    </span>
+                `;
+            }
+            document.getElementById('hero-meta').innerHTML = metaHTML;
+
+            // 5.5 عرض العداد
+            const countdownWrapper = document.getElementById('countdown-wrapper');
+            const liveProgressWrapper = document.getElementById('live-progress-wrapper');
+
+            if (isLive && !isFocused) {
+                countdownWrapper.style.display = 'none';
+                liveProgressWrapper.style.display = 'block';
+                
+                const start = getExamDateTime(firstExam);
+                const end = getExamEndTime(firstExam);
+                const totalDuration = end - start;
+                const elapsed = getEgyptTime() - start;
+                const remaining = end - getEgyptTime();
+                const progressPercent = Math.min((elapsed / totalDuration) * 100, 100);
+
+                document.getElementById('progress-fill-bar').style.width = `${progressPercent}%`;
+                document.getElementById('live-elapsed').innerHTML = 
+                    `${i18n[currentLang].elapsed}: ${formatTimeText(elapsed)}`;
+                document.getElementById('live-remaining').innerHTML = 
+                    `${i18n[currentLang].remaining}: ${formatTimeText(remaining)}`;
+                
+                document.getElementById('focus-badge').style.display = 'none';
+            } else {
+                countdownWrapper.style.display = 'grid';
+                liveProgressWrapper.style.display = 'none';
+                
+                const futureExams = activeExams.filter(e => !isExamPassed(e));
+                if (futureExams.length > 0) {
+                    const nextExam = futureExams.reduce((a, b) => 
+                        getExamDateTime(a) < getExamDateTime(b) ? a : b
+                    );
+                    const remaining = getTimeRemaining(nextExam);
+                    
+                    if (isPassed) {
+                        document.getElementById('days').innerText = '00';
+                        document.getElementById('hours').innerText = '00';
+                        document.getElementById('minutes').innerText = '00';
+                        document.getElementById('seconds').innerText = '00';
+                    } else {
+                        document.getElementById('days').innerText = String(remaining.days).padStart(2, '0');
+                        document.getElementById('hours').innerText = String(remaining.hours).padStart(2, '0');
+                        document.getElementById('minutes').innerText = String(remaining.minutes).padStart(2, '0');
+                        document.getElementById('seconds').innerText = String(remaining.seconds).padStart(2, '0');
+                    }
+                } else {
+                    document.getElementById('days').innerText = '00';
+                    document.getElementById('hours').innerText = '00';
+                    document.getElementById('minutes').innerText = '00';
+                    document.getElementById('seconds').innerText = '00';
+                }
+                
+                document.getElementById('lbl-days').innerText = i18n[currentLang].days;
+                document.getElementById('lbl-hours').innerText = i18n[currentLang].hours;
+                document.getElementById('lbl-minutes').innerText = i18n[currentLang].minutes;
+                document.getElementById('lbl-seconds').innerText = i18n[currentLang].seconds;
+            }
+
+            document.getElementById('focus-badge').style.display = isFocused ? 'block' : 'none';
+        }
+
+        // ============================================================
+        // 7. عرض قائمة البطاقات
+        // ============================================================
+        function renderExamsList() {
+            const grid = document.getElementById('exams-grid');
+            grid.innerHTML = '';
+
+            if (examsData.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+                        <i class="fa-solid fa-plus-circle" style="font-size: 2rem; display: block; margin-bottom: 10px;"></i>
+                        ${i18n[currentLang].noExams}
+                    </div>
+                `;
+                return;
+            }
+
+            const grouped = {};
+            examsData.forEach(exam => {
+                const key = `${exam.date}_${exam.branchAr}`;
+                if (!grouped[key]) {
+                    grouped[key] = [];
+                }
+                grouped[key].push(exam);
+            });
+
+            Object.values(grouped).forEach(group => {
+                const exam = group[0];
+                const isPassed = group.every(e => isExamPassed(e));
+                const isLive = group.some(e => isExamLive(e));
+                const isActive = group.some(e => e.id === focusedExamId);
+                const remaining = getTimeRemaining(exam);
+
+                const card = document.createElement('div');
+                card.className = 'exam-card';
+                if (isPassed) card.classList.add('passed');
+                if (isLive) card.classList.add('live');
+                if (isActive) card.classList.add('active');
+
+                const titles = group.map(e => currentLang === 'ar' ? e.titleAr : e.titleEn);
+                const branches = group.map(e => currentLang === 'ar' ? e.branchAr : e.branchEn);
+                const titleText = titles.join(' | ');
+                const branchText = branches.join(' | ');
+                const formattedDate = formatDate(exam.date, currentLang);
+
+                let timeText = '';
+                let timeClass = '';
+
+                if (isPassed) {
+                    timeText = '✅ ' + i18n[currentLang].passed;
+                    timeClass = 'passed';
+                } else if (isLive) {
+                    const endsIn = getExamEndTime(exam) - getEgyptTime();
+                    timeText = '🔥 ' + i18n[currentLang].inProgress + ' (' + i18n[currentLang].endsAt + ' ' + formatTimeText(endsIn) + ')';
+                    timeClass = 'live';
+                } else {
+                    const d = remaining.days;
+                    const h = remaining.hours;
+                    const m = remaining.minutes;
+                    let parts = [];
+                    if (d > 0) parts.push(`${d} ${i18n[currentLang].daysShort}`);
+                    if (h > 0) parts.push(`${h} ${i18n[currentLang].hoursShort}`);
+                    if (m > 0) parts.push(`${m} ${i18n[currentLang].minutesShort}`);
+                    if (parts.length === 0) parts.push(`< 1${i18n[currentLang].minutesShort}`);
+                    timeText = '⏳ ' + parts.join(' ');
+                    timeClass = 'upcoming';
+                }
+
+                card.innerHTML = `
+                    <span class="card-branch">${branchText}</span>
+                    <h4 class="card-title">${titleText}</h4>
+                    <div class="card-detail">
+                        <i class="fa-regular fa-clock"></i>
+                        <span class="card-remaining ${timeClass}">${timeText}</span>
+                    </div>
+                    <div class="card-detail">
+                        <i class="fa-regular fa-calendar"></i>
+                        ${formattedDate} | ${exam.startTime}
+                    </div>
+                    <div class="card-detail">
+                        <i class="fa-regular fa-hourglass-half"></i>
+                        ${exam.durationHours} ${currentLang === 'ar' ? 'ساعات' : 'hrs'}
+                    </div>
+                    <div class="card-detail">
+                        <i class="fa-regular fa-layer-group"></i>
+                        ${group.length} ${currentLang === 'ar' ? 'مواد' : 'subjects'}
+                    </div>
+                    ${isActive ? `<div style="margin-top: 8px; color: var(--accent); font-weight: bold;">
+                        <i class="fa-regular fa-eye"></i> ${currentLang === 'ar' ? 'يتم عرضها الآن' : 'Currently Viewing'}
+                    </div>` : ''}
+                `;
+
+                card.onclick = () => {
+                    const firstId = group[0].id;
+                    if (focusedExamId === firstId) {
+                        clearFocus();
+                    } else {
+                        focusedExamId = firstId;
+                        updateDashboard();
+                        renderExamsList();
+                    }
+                };
+
+                grid.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // 8. تشغيل التطبيق
+        // ============================================================
+        renderExamsList();
+        updateDashboard();
+
+        setInterval(() => {
+            updateDashboard();
+            if (Math.floor(Date.now() / 30000) !== Math.floor((Date.now() - 1000) / 30000)) {
+                renderExamsList();
+            }
+        }, 1000);
+
+        setInterval(() => {
+            renderExamsList();
+        }, 60000);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        console.log('✅ تم تشغيل المؤقت بنجاح!');
+        console.log(`📚 عدد المواد: ${examsData.length}`);
+        console.log('💡 اضغط على أي مادة في القائمة لمعاينتها في الأعلى');
+        console.log('📌 النظام يدعم عرض الامتحانات المتعددة في نفس اليوم');
+        console.log('🕐 الوقت الحالي بتوقيت مصر:', getEgyptTime().toLocaleString());
+    </script>
+</body>
+</html>
